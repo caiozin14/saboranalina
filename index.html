@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor Analina — Confeitaria Artesanal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,500;1,9..144,700&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* imagens dos doces no cardápio */
+  .menu-panel .item{
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+  }
+  .item-img{
+    flex:0 0 auto;
+    width:72px;
+    height:72px;
+    border-radius:12px;
+    overflow:hidden;
+    background:rgba(255,255,255,0.06);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .item-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .item-info{
+    flex:1 1 auto;
+    min-width:0;
+  }
+  @media (max-width:520px){
+    .item-img{ width:56px; height:56px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Sabor<span>.</span>Analina</div>
+    <button class="burger" id="burgerBtn" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="navLinks">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#monte">Monte sua encomenda</a>
+      <a href="#contato" class="cta-nav">Pedir no WhatsApp</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">feito à mão, todos os dias</span>
+    <h1>Doce não é só<br>sobremesa. É <em>motivo</em><br>pra parar tudo.</h1>
+    <p class="sub">Bolos no pote, tortas geladas, doces finos e encomendas personalizadas — tudo feito na hora, do jeitinho que sua vontade de doce merece.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#cardapio">Ver cardápio completo</a>
+      <a class="btn-outline" href="#monte">Montar minha encomenda</a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span><b>promoção do dia</b>torta de limão siciliano</span>
+    <span><b>entrega gratis</b>a partir de 100 reais</span>
+    <span><b>novidade</b>cheesecake de frutas vermelhas</span>
+    <span><b>hoje tem</b>torta de limão siciliano</span>
+    <span><b>hoje tem</b>morango do amor</span>
+  </div>
+</div>
+
+<section class="menu-section" id="cardapio">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">a vitrine inteira</span>
+      <h2>Cardápio</h2>
+      <p>Cinco categorias, cada uma com sua própria personalidade. Escolha uma aba e deixe a vontade de doce te guiar.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="potes">Bolos no pote</button>
+      <button class="tab-btn" data-tab="tortas">Coxinhas de morango</button>
+      <button class="tab-btn" data-tab="finos">Delícias no pote</button>
+      <button class="tab-btn" data-tab="cookies">Pudim</button>
+      <button class="tab-btn" data-tab="festa">Pavês</button>
+    </div>
+
+    <div class="menu-panel active" data-panel="potes">
+      <div class="item">
+        <div class="item-img"><img src="imagens/ninho-com-nutella.jpg" alt="Ninho com Nutella" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Ninho com Nutella</h4>
+          <p>Brigadiero de ninho cremoso e bolo de chocolate.</p>
+          <div class="badges"><span class="badge top">mais pedido</span></div>
+        </div>
+        <div class="item-price">R$18,90</div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/maracuja-com-chocolate.jpg" alt="Red Velvet com Cream Cheese" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Maracujá com chocolate</h4>
+          <p>Brigadeiro cremoso de chocolate, mousse de maracujá e bolo de chocolate.</p>
+        </div>
+        <div class="item-price">R$19,90</div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/danette.jpg" alt="Prestígio" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Danette</h4>
+          <p>Creme de danette artesanal e bolo de chocolate, aquele bolo bem chocolatudo.</p>
+          <div class="badges"><span class="badge new">novidade</span></div>
+        </div>
+        <div class="item-price">R$17,90</div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/prestigio.jpg" alt="Prestígio Cremoso" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Prestígio Cremoso</h4>
+          <p>Brigadeiro de coco, brigadeiro preto e bolo de chocolate.</p>
+        </div>
+        <div class="item-price">R$18,50</div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="tortas">
+      <div class="item">
+        <div class="item-img"><img src="imagens/bombom-de-morango.jpg" alt="Limão Siciliano com Merengue" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Bombom de morango</h4>
+          <p>Morangos frescos envoltos no brigadeiro de ninho, coberto com casquinha de chocolate (unidade).</p>
+          <div class="badges"><span class="badge top">mais pedido</span></div>
+        </div>
+        <div class="item-price">R$14,90 <span style="font-size:0.7rem; color:var(--cream-dim);">/un</span></div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/coxinha-de-brigadeiro.jpg" alt="Maracujá com Chocolate Branco" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Coxinha de brigadeiro</h4>
+          <p>Brigadeiro preto, morango e granulado de chocolate nobre.</p>
+        </div>
+        <div class="item-price">R$15,90 <span style="font-size:0.7rem; color:var(--cream-dim);">/un</span></div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/coxinha-de-ferrero.jpg" alt="Cheesecake de Frutas Vermelhas" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Coxinha de ferrero</h4>
+          <p>Brigadeiro preto, morango, amendoim e nutella.</p>
+          <div class="badges"><span class="badge new">novidade</span></div>
+        </div>
+        <div class="item-price">R$16,90 <span style="font-size:0.7rem; color:var(--cream-dim);">/un</span></div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/coxinha-de-ninho-com-nutella.jpg" alt="Banoffee com Doce de Leite" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Coxinha de ninho com nutella</h4>
+          <p>Brigadeiro de ninho, morango e nutella.</p>
+        </div>
+        <div class="item-price">R$15,50 <span style="font-size:0.7rem; color:var(--cream-dim);">/un</span></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="finos">
+      <div class="item">
+        <div class="item-img"><img src="imagens/delicia-de-pessego.jpeg" alt="Brigadeiro Gourmet de Pistache" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Delícia de pêssego</h4>
+          <p>Brigadeiro de ninho cremoso, mousse de ninho, pêssegos chantininho.</p>
+          <div class="badges"><span class="badge top">mais pedido</span></div>
+        </div>
+        <div class="item-price">R$4,90 <span style="font-size:0.7rem; color:var(--cream-dim);">/un</span></div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/delicia-de-maracuja.jpeg" alt="Beijinho de Coco Queimado" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Delícia de maracujá</h4>
+          <p>Mousse de maracujá, brigadeiro cremoso de chocolate e brownie.</p>
+        </div>
+        <div class="item-price">R$4,50 <span style="font-size:0.7rem; color:var(--cream-dim);">/un</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="cookies">
+      <div class="item">
+        <div class="item-img"><img src="imagens/pudim-de-ninho-com-nutella.jpeg" alt="Cookie Recheado de Doce de Leite" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Pudim de ninho com Nutella</h4>
+          <p>Pudim super lisinho de leite ninho com calda de ganache de Nutella. Perfeito para quem ama essa combinação.</p>
+          <div class="badges"><span class="badge top">mais pedido</span></div>
+        </div>
+        <div class="item-price">R$9,90</div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/pudim-de-cafe.jpeg" alt="Brownie de Chocolate Belga" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Pudim de café</h4>
+          <p>Pudim de leite condensado com toque de café , super lisinho com calda de caramelo, com uma textura incrível que você nunca viu.</p>
+        </div>
+        <div class="item-price">R$10,50</div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/mini-brigadeirao.jpeg" alt="Cookie de Pistache com Chocolate Branco" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Mini brigadeirão</h4>
+          <p>Brigadeirão feito com chocolate nobre meio amargo, com granulado de chocolate nobre para dar aquele toque final.</p>
+          <div class="badges"><span class="badge new">novidade</span></div>
+        </div>
+        <div class="item-price">R$11,90</div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/pudim-tradicional.jpeg" alt="Blondie de Doce de Leite com Nozes" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Pudim tradicional</h4>
+          <p>Pudim de leite condensado super lisinho com calda de caramelo, com uma textura incrível que você nunca viu.</p>
+        </div>
+        <div class="item-price">R$10,90</div>
+        
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="festa">
+      <div class="item">
+        <div class="item-img"><img src="imagens/pave-de-ninho-com-nutella.jpeg" alt="Bolo Personalizado — 15 fatias" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Pavê de Ninho com Nutella</h4>
+          <p>Brigadeiro de ninho cremoso, mousse de ninho, nutella cremosa e biscoito de maisena.</p>
+        </div>
+        <div class="item-price">a partir de R$120</div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/pave-de-ninho-com-gelia-de-morango.jpeg" alt="Bolo Personalizado — 30 fatias" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Pavê de ninho com geleia de morango</h4>
+          <p>Camadas de mousse de ninho, geleia de morango artesanal, biscoito de maisena e brigadeiro de ninho cremoso.</p>
+          <div class="badges"><span class="badge top">mais pedido</span></div>
+        </div>
+        <div class="item-price">a partir de R$210</div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/pave-de-amendoin-crocante.jpeg" alt="Mesa de Doces Finos — 50 un" loading="lazy"></div>
+        <div class="item-info">
+          <h4>Pavê de Amendoim Crocante</h4>
+          <p>Brigadeiro de ninho cremoso, brigadeiro de doce de leite, amendoim crocante e biscoito de maisena.</p>
+        </div>
+        <div class="item-price">a partir de R$240</div>
+      </div>
+      <div class="item">
+        <div class="item-img"><img src="imagens/pave-de-chocolate-com-ninho.jpeg" alt="Caixa Surpresa Sazonal" loading="lazy"></div>
+        <div class="item-info">
+          <h4>
+Pavê de Chocolate com Ninho</h4>
+          <p>Creme de chocolate, brigadeiro de ninho e biscoito de maisena.</p>
+          <div class="badges"><span class="badge new">novidade</span></div>
+        </div>
+        <div class="item-price">R$45,90</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="builder-section" id="monte">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">encomenda sob medida</span>
+      <h2>Monte sua encomenda</h2>
+      <p>Escolha o formato, a massa e o recheio — a gente monta o pedido certinho e te manda direto pro WhatsApp.</p>
+    </div>
+
+    <div class="builder">
+      <div class="builder-form">
+        <div class="builder-step">
+          <span class="label">o que você quer pedir?</span>
+          <div class="chip-group" data-group="formato">
+            <div class="chip"><input type="radio" name="formato" id="f1" value="Bolo no pote" checked><label for="f1">Bolo no pote</label></div>
+            <div class="chip"><input type="radio" name="formato" id="f2" value="Coxinhas de morango (fatia)"><label for="f2">Coxinhas de morango</label></div>
+            <div class="chip"><input type="radio" name="formato" id="f3" value="Bolo de festa"><label for="f3">Bolo de festa</label></div>
+            <div class="chip"><input type="radio" name="formato" id="f4" value="Caixa de doces finos"><label for="f4">Caixa de doces finos</label></div>
+          </div>
+        </div>
+
+        <div class="builder-step">
+          <span class="label">qual massa?</span>
+          <div class="chip-group" data-group="massa">
+            <div class="chip"><input type="radio" name="massa" id="m1" value="Baunilha" checked><label for="m1">Baunilha</label></div>
+            <div class="chip"><input type="radio" name="massa" id="m2" value="Chocolate 60%"><label for="m2">Chocolate 60%</label></div>
+            <div class="chip"><input type="radio" name="massa" id="m3" value="Red velvet"><label for="m3">Red velvet</label></div>
+            <div class="chip"><input type="radio" name="massa" id="m4" value="Leite ninho"><label for="m4">Leite ninho</label></div>
+          </div>
+        </div>
+
+        <div class="builder-step">
+          <span class="label">qual recheio?</span>
+          <div class="chip-group" data-group="recheio">
+            <div class="chip"><input type="radio" name="recheio" id="r1" value="Doce de leite" checked><label for="r1">Doce de leite</label></div>
+            <div class="chip"><input type="radio" name="recheio" id="r2" value="Nutella"><label for="r2">Nutella</label></div>
+            <div class="chip"><input type="radio" name="recheio" id="r3" value="Frutas vermelhas"><label for="r3">Frutas vermelhas</label></div>
+            <div class="chip"><input type="radio" name="recheio" id="r4" value="Maracujá"><label for="r4">Maracujá</label></div>
+          </div>
+        </div>
+
+        <div class="builder-step">
+          <span class="label">pra quantas pessoas, mais ou menos?</span>
+          <div class="chip-group" data-group="tamanho">
+            <div class="chip"><input type="radio" name="tamanho" id="t1" value="até 10 pessoas" checked><label for="t1">até 10</label></div>
+            <div class="chip"><input type="radio" name="tamanho" id="t2" value="15 a 20 pessoas"><label for="t2">15 a 20</label></div>
+            <div class="chip"><input type="radio" name="tamanho" id="t3" value="30 pessoas ou mais"><label for="t3">30+</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div class="tag">prévia do pedido</div>
+        <h3>Seu doce, do seu jeito</h3>
+        <p id="previewText"></p>
+        <a class="btn-primary" id="orderLink" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="final-cta" id="contato">
+  <div class="wrap">
+    <h2>Bateu aquela <em>vontade de doce</em>?</h2>
+    <p>Chama a gente no WhatsApp e conta o que você está com vontade de comer hoje.</p>
+    <a class="btn-primary" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  feito com açúcar e carinho — <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">fale com a gente</a>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">💬</a>
+
+<script>
+  // burger menu
+  const burgerBtn = document.getElementById('burgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  burgerBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  // tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`.menu-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // order builder
+  const WHATSAPP_NUMBER = "5500000000000";
+  function updatePreview(){
+    const formato = document.querySelector('input[name="formato"]:checked').value;
+    const massa = document.querySelector('input[name="massa"]:checked').value;
+    const recheio = document.querySelector('input[name="recheio"]:checked').value;
+    const tamanho = document.querySelector('input[name="tamanho"]:checked').value;
+
+    document.getElementById('previewText').innerHTML =
+      `<b>${formato}</b> de massa <b>${massa}</b> com recheio de <b>${recheio}</b>, para <b>${tamanho}</b>.`;
+
+    const msg = `Olá! Quero fazer uma encomenda:%0A- Formato: ${formato}%0A- Massa: ${massa}%0A- Recheio: ${recheio}%0A- Tamanho: ${tamanho}`;
+    document.getElementById('orderLink').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+  }
+  document.querySelectorAll('.chip input').forEach(input => input.addEventListener('change', updatePreview));
+  updatePreview();
+</script>
+
+</body>
+</html>
