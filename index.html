@@ -8,19 +8,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,500;1,9..144,700&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-  /* imagens dos doces no cardápio */
+  /* balões marrons dos doces no cardápio */
+  .menu-panel{
+    display:grid !important;
+    grid-template-columns:repeat(2, 1fr) !important;
+    gap:16px !important;
+    row-gap:16px !important;
+    column-gap:16px !important;
+  }
+  @media (max-width:700px){
+    .menu-panel{ grid-template-columns:1fr !important; }
+  }
   .menu-panel .item{
     display:flex;
     align-items:flex-start;
-    gap:16px;
+    gap:12px;
+    background:#3d2418;
+    border-radius:16px;
+    padding:0.85rem 1rem;
+    margin:0;
+    border:none;
+    position:relative;
+  }
+  .menu-panel .item::after{
+    content:"";
+    position:absolute;
+    left:20px;
+    bottom:-7px;
+    width:14px;
+    height:14px;
+    background:#3d2418;
+    clip-path:polygon(0 0, 100% 0, 0 100%);
   }
   .item-img{
     flex:0 0 auto;
-    width:72px;
-    height:72px;
-    border-radius:12px;
+    width:52px;
+    height:52px;
+    border-radius:10px;
     overflow:hidden;
-    background:rgba(255,255,255,0.06);
+    background:rgba(255,255,255,0.08);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -35,8 +61,30 @@
     flex:1 1 auto;
     min-width:0;
   }
+  .menu-panel .item h4{
+    font-family:var(--font-voice, 'Fraunces', serif);
+    font-size:0.98rem;
+    color:#f3e3d3;
+    margin:0 0 2px;
+  }
+  .menu-panel .item p{
+    font-size:0.83rem;
+    line-height:1.4;
+    color:#d9c3ae;
+    margin:0;
+  }
+  .menu-panel .item .item-price{
+    font-size:0.9rem;
+    color:#e8b382;
+    font-family:'JetBrains Mono', monospace;
+    white-space:nowrap;
+  }
+  .menu-panel .item .item-price span{
+    color:#c9ac8f !important;
+  }
   @media (max-width:520px){
-    .item-img{ width:56px; height:56px; }
+    .item-img{ width:44px; height:44px; }
+    .menu-panel .item{ padding:0.75rem 0.9rem; gap:10px; }
   }
 </style>
 </head>
